@@ -107,7 +107,36 @@ if [[ "${FMRIPREP_VERSION}" != *"${REQUIRED_VERSION}"* ]]; then
     exit 1
 fi
 
-apptainer exec --cleanenv -B "${TMP_LOCAL}":"${TMP_LOCAL}" "${SIF}" \
+TF_HOME="/local/work/${USER}/templateflow"
+mkdir -p "${TF_HOME}"
+
+(
+    flock -x 201
+
+    if ! apptainer exec --cleanenv \
+        -B "${TF_HOME}:/templateflow" \
+        --env TEMPLATEFLOW_HOME=/templateflow \
+        "${SIF}" \
+        python -c "
+from templateflow.api import get
+files = get(
+    'MNI152NLin2009cAsym',
+    resolution=2,
+    suffix='T1w'
+)
+print('TemplateFlow files:', files)
+if not files:
+    raise RuntimeError('Could not initialize MNI152NLin2009cAsym')
+"; then
+        echo "ERROR: failed to initialize TemplateFlow"
+        exit 1
+    fi
+) 201>"${TF_HOME}/.initialization.lock" || exit 1
+
+apptainer exec --cleanenv -B "${TMP_LOCAL}":"${TMP_LOCAL}" \
+    -B "${TF_HOME}:/templateflow" \
+    --env TEMPLATEFLOW_HOME=/templateflow \
+    "${SIF}" \
     fmriprep "${participant_data_in}" "${participant_data_out}" participant \
     -w "${participant_tmp}" \
     --output-spaces MNI152NLin2009cAsym:res-2 \
