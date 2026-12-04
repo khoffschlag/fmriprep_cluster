@@ -4,7 +4,8 @@
 MAX_JOBS=21   # max number of array tasks running at the same time
 NICE=5
 CPUS_PER_TASK=15
-REQUIRED_VERSION="25.2.7"
+REQUIRED_VERSION="25.2.8"
+SIF_SHA256="d63c20ae73f4356e8252341216f0b3263c344eed4b93d2473ea401ffb374e4f7"
 # ----------
 
 usage() {
@@ -71,7 +72,7 @@ cat "${SUBJECT_LIST}"
 
 # Everything the array tasks need is handed over via the environment
 export INDIR OUTDIR CONTAINER TMP_FMRIPREP FREESURFER_LICENSE LOG_PATH
-export CPUS_PER_TASK REQUIRED_VERSION SUBJECT_LIST
+export CPUS_PER_TASK REQUIRED_VERSION SIF_SHA256 SUBJECT_LIST
 
 ARRAY_JOB_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/fmriprep_array_job.sh"
 
