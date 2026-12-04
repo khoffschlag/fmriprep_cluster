@@ -5,16 +5,16 @@ USERNAME=$(whoami)
 
 # Adjustable paths - modify these as needed
 DATASET_PATH="/groups/pni/${USERNAME}/Attractor/INDI_Lite_BIDS"  # Path to input dataset (no trailing slash)
-CONTAINER_PATH="/groups/pni/containers/fmriprep-25.2.7.sif"
+CONTAINER_PATH="/groups/pni/containers/fmriprep-25.2.8.sif"
 LICENSE_PATH="./license.txt"                                    # Path to FreeSurfer license
-LOG_DIR="./logs_fmriprep-25.2.7/"                          # Separate logs from earlier fMRIPrep runs
-WORK_DIR="/local/work/${USERNAME}_fmriprep-25.2.7/"        # Working dir on the cluster nodes (must be in /local)
+LOG_DIR="./logs_fmriprep-25.2.8/"                          # Separate logs from earlier fMRIPrep runs
+WORK_DIR="/local/work/${USERNAME}_fmriprep-25.2.8/"        # Working dir on the cluster nodes (must be in /local)
 
 # Set maximum number of concurrent jobs
 MAX_JOBS=69
 
 # Set output directory (NEW directory - never mix with derivatives from other fMRIPrep versions)
-OUTPUT_DIR="${DATASET_PATH}/derivatives/fmriprep-25.2.7_desc-onlyRest/"
+OUTPUT_DIR="${DATASET_PATH}/derivatives/fmriprep-25.2.8_desc-onlyRest/"
 
 # Set to 1 only if you deliberately want to continue into an existing, non-empty output directory
 ALLOW_EXISTING_OUTPUT=0
