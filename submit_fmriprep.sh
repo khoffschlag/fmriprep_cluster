@@ -5,7 +5,7 @@ MAX_JOBS=21   # max number of array tasks running at the same time
 NICE=5
 CPUS_PER_TASK=15
 REQUIRED_VERSION="25.2.8"
-SIF_SHA256="d63c20ae73f4356e8252341216f0b3263c344eed4b93d2473ea401ffb374e4f7"
+SIF_SHA256="2a2195c3001de0a00c165c9190b3388257e2fc2e55c0c4a957cdc307c8b6b540"
 # ----------
 
 usage() {
